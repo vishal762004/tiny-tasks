@@ -1,10 +1,42 @@
 {
   "name": "tiny-tasks",
-  "version": "1.0.0",
+  "version": "2.3.23.10",
   "private": true,
+  "packageManager": "npm@11.19.0",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
-    "dev:frontend": "pnpm --filter frontend run dev",
-    "dev:backend": "pnpm --filter backend run dev",
-    "build": "pnpm --filter frontend run build"
+    "dev": "npm run dev --workspace=frontend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "preview": "npm run preview --workspace=frontend",
+    "audit": "npm audit --audit-level=moderate",
+    "verify": "npm run check:config && npm run test:frontend && npm run build && npm run audit",
+    "emulators": "node scripts/start-emulators.cjs",
+    "deploy": "npm run deploy:hosting",
+    "test:dates": "npm run test:dates --workspace=frontend",
+    "test:frontend": "npm run test --workspace=frontend",
+    "test:rules": "npm run test:rules --workspace=frontend",
+    "verify:emulator": "npm run test:rules",
+    "verify:security": "npx firebase-tools emulators:exec --project demo-tiny-tasks --only auth,firestore \"npm run test:rules\"",
+    "verify:all": "npm run verify && npm run verify:security",
+    "dev:firebase": "npm run check:production-env && npm run dev:firebase --workspace=frontend",
+    "check:production-env": "node scripts/check-production-env.cjs",
+    "check:config": "node scripts/check-project-config.cjs",
+    "deploy:hosting": "npm run check:production-env && npm run verify:all && npx firebase-tools deploy --only hosting:tinytasks --project tiny-tasks-production"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    }
+  },
+  "allowScripts": {
+    "@firebase/util": true,
+    "protobufjs": true,
+    "esbuild": true
   }
 }

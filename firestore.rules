@@ -1,0 +1,148 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAndVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function owns(uid) {
+      return signedInAndVerified() && request.auth.uid == uid;
+    }
+
+    function validTask(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'priority', 'dueDate',
+          'completed', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'description', 'priority', 'dueDate', 'dueTime',
+          'completed', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 160
+        && (data.description == null || (data.description is string && data.description.size() <= 300))
+        && data.priority in ['low', 'medium', 'high', 'very-important']
+        && (data.dueDate == null || (data.dueDate is string && data.dueDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && (!('dueTime' in data) || data.dueTime == null || (data.dueTime is string && data.dueTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')))
+        && data.completed is bool
+        && ((data.completed == true && data.completedAt is timestamp)
+          || (data.completed == false && data.completedAt == null))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow read: if owns(uid);
+      allow create: if owns(uid)
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'avatarData', 'emailRemindersEnabled', 'emailRemindersConsentAt', 'authCreatedAt', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'email', 'photoURL', 'avatarData', 'emailRemindersEnabled', 'authCreatedAt', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.photoURL is string
+        && request.resource.data.photoURL.size() <= 2048
+        && request.resource.data.avatarData is string
+        && request.resource.data.avatarData.size() <= 350000
+        && request.resource.data.emailRemindersEnabled is bool
+        && (!('emailRemindersConsentAt' in request.resource.data) || request.resource.data.emailRemindersConsentAt is timestamp)
+        && (request.resource.data.emailRemindersEnabled == false || ('emailRemindersConsentAt' in request.resource.data && request.resource.data.emailRemindersConsentAt is timestamp))
+        && request.resource.data.authCreatedAt is timestamp
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if owns(uid)
+        // The authenticated UID and path establish ownership. UID/email are not
+        // in the mutable allow-list below, so clients cannot change either field.
+        // Do not require legacy documents to contain these fields just to update
+        // an unrelated preference.
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'photoURL', 'avatarData', 'emailRemindersEnabled', 'emailRemindersConsentAt', 'updatedAt'
+        ])
+        // Validate optional profile fields only when the client changes them.
+        // Legacy profiles may not contain displayName/photoURL/avatarData, or may
+        // contain older null values. Those fields must not block a reminder-only update.
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['displayName'])
+          || (('displayName' in request.resource.data)
+            && request.resource.data.displayName is string
+            && request.resource.data.displayName.size() <= 80)
+        )
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['photoURL'])
+          || (('photoURL' in request.resource.data)
+            && request.resource.data.photoURL is string
+            && request.resource.data.photoURL.size() <= 2048)
+        )
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['avatarData'])
+          || (('avatarData' in request.resource.data)
+            && request.resource.data.avatarData is string
+            && request.resource.data.avatarData.size() <= 350000)
+        )
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['emailRemindersEnabled', 'emailRemindersConsentAt'])
+          || (
+            ('emailRemindersEnabled' in request.resource.data)
+            && request.resource.data.emailRemindersEnabled is bool
+            && (
+              (request.resource.data.emailRemindersEnabled == false
+                && !('emailRemindersConsentAt' in request.resource.data))
+              ||
+              (request.resource.data.emailRemindersEnabled == true
+                && ('emailRemindersConsentAt' in request.resource.data)
+                && request.resource.data.emailRemindersConsentAt is timestamp)
+            )
+          )
+        )
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+
+
+      match /loginEvents/{eventId} {
+        allow create: if owns(uid)
+          && request.resource.data.keys().hasOnly(['createdAt'])
+          && request.resource.data.keys().hasAll(['createdAt'])
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.createdAt == request.time;
+        // Login events are delivered by the private email scheduler, not read by clients.
+        allow read, update, delete: if false;
+      }
+
+      match /tasks/{taskId} {
+        allow read: if owns(uid);
+        allow create: if owns(uid)
+          && validTask(request.resource.data)
+          && request.resource.data.completed == false
+          && request.resource.data.completedAt == null;
+        allow update: if owns(uid)
+          && validTask(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if owns(uid);
+      }
+
+      match /activity/{activityId} {
+        allow read: if owns(uid);
+        allow create: if owns(uid)
+          && request.resource.data.keys().hasOnly(['taskId', 'action', 'title', 'createdAt'])
+          && request.resource.data.keys().hasAll(['taskId', 'action', 'title', 'createdAt'])
+          && request.resource.data.taskId is string
+          && request.resource.data.taskId.size() <= 150
+          && request.resource.data.action in ['created', 'updated', 'completed', 'reopened', 'deleted']
+          && request.resource.data.title is string
+          && request.resource.data.title.size() <= 160
+          && request.resource.data.createdAt is timestamp;
+        allow update, delete: if false;
+      }
+    }
+
+    // Everything outside the explicitly defined user-owned paths is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

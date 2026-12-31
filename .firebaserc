@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "tiny-tasks-production"
+  },
+  "targets": {
+    "tiny-tasks-production": {
+      "hosting": {
+        "tinytasks": [
+          "tinytasks"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+Tiny Tasks 2.3.23.9 — Legacy Reminder Permission Fix
+
+Change scope:
+- Firestore profile update rules validate displayName, photoURL and avatarData only when those fields are modified.
+- The update allow-list continues to prohibit changing UID, email, role and other protected fields.
+- Reminder opt-in requires emailRemindersEnabled=true plus a timestamped consent field. Opt-out requires false and removes the consent timestamp.
+- Added Firestore emulator security regression tests for legacy profile documents missing optional fields and for protected UID/email values.
+
+Checks performed in this preparation environment:
+- Frontend Node test suite: 102/102 passed.
+- Project configuration check: passed.
+- Apps Script source syntax check: passed.
+- Firestore emulator security tests and fresh Vite build were not run here because this environment has Node.js 22.16 and does not have the installed project dependencies.
+
+Required Windows verification (Node 24.20 / npm 11.19):
+  npm ci
+  npm run verify:all
+
+Then manually test the email-reminder toggle with the Firebase emulators. Do not deploy Firestore rules or activate the Apps Script scheduler until these checks pass.

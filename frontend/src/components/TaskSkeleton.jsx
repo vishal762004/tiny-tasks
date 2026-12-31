@@ -1,4 +1,3 @@
-/** Placeholder shown while the task list is loading. */
 function TaskSkeleton() {
   return (
     <div className="space-y-3" aria-label="Loading tasks" data-testid="loading-tasks">

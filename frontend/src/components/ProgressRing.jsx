@@ -1,4 +1,3 @@
-/** Display task completion as a circular progress indicator. */
 function ProgressRing({ rate }) {
   return (
     <div

@@ -1,0 +1,748 @@
+TAP version 13
+# Subtest: shows only the six newest completed task events
+ok 1 - shows only the six newest completed task events
+  ---
+  duration_ms: 4.026917
+  type: 'test'
+  ...
+# Subtest: returns an empty list when no task has been completed
+ok 2 - returns an empty list when no task has been completed
+  ---
+  duration_ms: 0.582112
+  type: 'test'
+  ...
+# Subtest: ignores malformed activity records and caps the requested history
+ok 3 - ignores malformed activity records and caps the requested history
+  ---
+  duration_ms: 0.320339
+  type: 'test'
+  ...
+# Subtest: selects the newest six from a large activity history
+ok 4 - selects the newest six from a large activity history
+  ---
+  duration_ms: 41.992402
+  type: 'test'
+  ...
+# Subtest: merges activity events with completed tasks and removes duplicate task entries
+ok 5 - merges activity events with completed tasks and removes duplicate task entries
+  ---
+  duration_ms: 0.999595
+  type: 'test'
+  ...
+# Subtest: uses a completed task timestamp fallback when completedAt is absent
+ok 6 - uses a completed task timestamp fallback when completedAt is absent
+  ---
+  duration_ms: 0.171694
+  type: 'test'
+  ...
+# Subtest: emulator verification message does not falsely claim that Gmail was sent an email
+ok 7 - emulator verification message does not falsely claim that Gmail was sent an email
+  ---
+  duration_ms: 2.164905
+  type: 'test'
+  ...
+# Subtest: production verification message tells the user to check inbox and spam
+ok 8 - production verification message tells the user to check inbox and spam
+  ---
+  duration_ms: 0.259876
+  type: 'test'
+  ...
+# Subtest: emulator resend and password-reset messages point to the Auth Emulator terminal
+ok 9 - emulator resend and password-reset messages point to the Auth Emulator terminal
+  ---
+  duration_ms: 1.781452
+  type: 'test'
+  ...
+# Subtest: production password-reset confirmation uses the approved concise wording
+ok 10 - production password-reset confirmation uses the approved concise wording
+  ---
+  duration_ms: 0.184583
+  type: 'test'
+  ...
+# Subtest: missing local accounts explain emulator separation and saved data
+ok 11 - missing local accounts explain emulator separation and saved data
+  ---
+  duration_ms: 0.535863
+  type: 'test'
+  ...
+# Subtest: AuthContext maps missing-account and credential errors to environment-aware messages
+ok 12 - AuthContext maps missing-account and credential errors to environment-aware messages
+  ---
+  duration_ms: 0.666179
+  type: 'test'
+  ...
+# Subtest: local auth UI hides mock Google sign-in while production keeps real Google OAuth
+ok 13 - local auth UI hides mock Google sign-in while production keeps real Google OAuth
+  ---
+  duration_ms: 0.382877
+  type: 'test'
+  ...
+# Subtest: verification route does not claim an account is verified when no Firebase session is present
+ok 14 - verification route does not claim an account is verified when no Firebase session is present
+  ---
+  duration_ms: 0.187399
+  type: 'test'
+  ...
+# Subtest: Auth email links use Firebase hosted web action flow and an app continue URL
+ok 15 - Auth email links use Firebase hosted web action flow and an app continue URL
+  ---
+  duration_ms: 1.748618
+  type: 'test'
+  ...
+# Subtest: production Firebase mode can be run locally without connecting to emulators
+ok 16 - production Firebase mode can be run locally without connecting to emulators
+  ---
+  duration_ms: 29.935037
+  type: 'test'
+  ...
+# Subtest: public sign-in card does not advertise emulator-only testing controls or banner
+ok 17 - public sign-in card does not advertise emulator-only testing controls or banner
+  ---
+  duration_ms: 0.321939
+  type: 'test'
+  ...
+# Subtest: production preflight and deploy scripts refuse missing or emulator configuration
+ok 18 - production preflight and deploy scripts refuse missing or emulator configuration
+  ---
+  duration_ms: 3.661
+  type: 'test'
+  ...
+# Subtest: internal Firebase auth errors receive actionable guidance
+ok 19 - internal Firebase auth errors receive actionable guidance
+  ---
+  duration_ms: 0.295451
+  type: 'test'
+  ...
+# Subtest: Google sign-in falls back to redirect when the browser blocks the popup
+ok 20 - Google sign-in falls back to redirect when the browser blocks the popup
+  ---
+  duration_ms: 2.585199
+  type: 'test'
+  ...
+# Subtest: sign-in screen avoids redundant marketing copy
+ok 21 - sign-in screen avoids redundant marketing copy
+  ---
+  duration_ms: 0.153565
+  type: 'test'
+  ...
+# Subtest: registration accepts passwords from eight characters and profile editing is limited to name and picture
+ok 22 - registration accepts passwords from eight characters and profile editing is limited to name and picture
+  ---
+  duration_ms: 5.100847
+  type: 'test'
+  ...
+# Subtest: a newer Firebase auth event invalidates an older pending callback
+ok 23 - a newer Firebase auth event invalidates an older pending callback
+  ---
+  duration_ms: 1.120575
+  type: 'test'
+  ...
+# Subtest: unmount invalidation prevents a pending auth callback from updating state
+ok 24 - unmount invalidation prevents a pending auth callback from updating state
+  ---
+  duration_ms: 0.254225
+  type: 'test'
+  ...
+# Subtest: quote pool is configured for 500 daily quotations and has attributed offline fallbacks
+ok 25 - quote pool is configured for 500 daily quotations and has attributed offline fallbacks
+  ---
+  duration_ms: 6.51916
+  type: 'test'
+  ...
+# Subtest: the quote is stable throughout a local calendar day for the same user
+ok 26 - the quote is stable throughout a local calendar day for the same user
+  ---
+  duration_ms: 2.015541
+  type: 'test'
+  ...
+# Subtest: the quote changes on the next day when a full 500-quote collection is loaded
+ok 27 - the quote changes on the next day when a full 500-quote collection is loaded
+  ---
+  duration_ms: 0.543561
+  type: 'test'
+  ...
+# Subtest: different account identifiers shift the daily rotation
+ok 28 - different account identifiers shift the daily rotation
+  ---
+  duration_ms: 0.672674
+  type: 'test'
+  ...
+# Subtest: source selection returns exactly 500 unique attributed quotations
+ok 29 - source selection returns exactly 500 unique attributed quotations
+  ---
+  duration_ms: 12.522474
+  type: 'test'
+  ...
+# Subtest: an invalid Date does not break daily quote selection
+ok 30 - an invalid Date does not break daily quote selection
+  ---
+  duration_ms: 0.330332
+  type: 'test'
+  ...
+# Subtest: daily quote component displays one quote with a scroll-only text region
+ok 31 - daily quote component displays one quote with a scroll-only text region
+  ---
+  duration_ms: 17.055481
+  type: 'test'
+  ...
+# Subtest: repairs the known truncated faith quotation before display
+ok 32 - repairs the known truncated faith quotation before display
+  ---
+  duration_ms: 0.589156
+  type: 'test'
+  ...
+# Subtest: normalizes encoded spaces and repairs a stale quotation from local cache
+ok 33 - normalizes encoded spaces and repairs a stale quotation from local cache
+  ---
+  duration_ms: 8.560411
+  type: 'test'
+  ...
+# Subtest: daily quote layout scrolls only the quotation body and keeps heading and author fixed
+ok 34 - daily quote layout scrolls only the quotation body and keeps heading and author fixed
+  ---
+  duration_ms: 8.375386
+  type: 'test'
+  ...
+# Subtest: bundled Marcus Aurelius opportunity quote contains its complete final clause
+ok 35 - bundled Marcus Aurelius opportunity quote contains its complete final clause
+  ---
+  duration_ms: 0.287285
+  type: 'test'
+  ...
+# Subtest: sidebar daily quote uses a balanced editorial layout while keeping controls outside the scroll region
+ok 36 - sidebar daily quote uses a balanced editorial layout while keeping controls outside the scroll region
+  ---
+  duration_ms: 9.393404
+  type: 'test'
+  ...
+# Subtest: dashboard statistics failures are logged and can be retried without hiding tasks
+ok 37 - dashboard statistics failures are logged and can be retried without hiding tasks
+  ---
+  duration_ms: 1.500872
+  type: 'test'
+  ...
+# Subtest: recent task and activity data are refreshed after completing a task
+ok 38 - recent task and activity data are refreshed after completing a task
+  ---
+  duration_ms: 1.870399
+  type: 'test'
+  ...
+# Subtest: recent completion queries are bounded and ordered for the dashboard
+ok 39 - recent completion queries are bounded and ordered for the dashboard
+  ---
+  duration_ms: 9.402595
+  type: 'test'
+  ...
+# Subtest: dashboard overdue totals aggregate past dates and inspect only tasks due today
+ok 40 - dashboard overdue totals aggregate past dates and inspect only tasks due today
+  ---
+  duration_ms: 5.720797
+  type: 'test'
+  ...
+# Subtest: a brand-new workspace shows a first-step welcome instead of a misleading zero-percent ring
+ok 41 - a brand-new workspace shows a first-step welcome instead of a misleading zero-percent ring
+  ---
+  duration_ms: 1.661956
+  type: 'test'
+  ...
+# Subtest: dashboard overdue statistics include earlier dates and passed due times today
+ok 42 - dashboard overdue statistics include earlier dates and passed due times today
+  ---
+  duration_ms: 8.951014
+  type: 'test'
+  ...
+# Subtest: local date string uses local calendar parts, not UTC conversion
+ok 43 - local date string uses local calendar parts, not UTC conversion
+  ---
+  duration_ms: 2.834594
+  type: 'test'
+  ...
+# Subtest: date-only validation accepts valid dates and leap days
+ok 44 - date-only validation accepts valid dates and leap days
+  ---
+  duration_ms: 1.466043
+  type: 'test'
+  ...
+# Subtest: date-only validation rejects impossible dates and malformed values
+ok 45 - date-only validation rejects impossible dates and malformed values
+  ---
+  duration_ms: 3.772503
+  type: 'test'
+  ...
+# Subtest: date-only formatting returns a readable label for a valid date
+ok 46 - date-only formatting returns a readable label for a valid date
+  ---
+  duration_ms: 26.667586
+  type: 'test'
+  ...
+# Subtest: validates early years without JavaScript Date constructor year shifting
+ok 47 - validates early years without JavaScript Date constructor year shifting
+  ---
+  duration_ms: 0.299942
+  type: 'test'
+  ...
+# Subtest: rejects invalid Date instances when creating a local date string
+ok 48 - rejects invalid Date instances when creating a local date string
+  ---
+  duration_ms: 0.559633
+  type: 'test'
+  ...
+# Subtest: handles Gregorian century leap-year boundaries
+ok 49 - handles Gregorian century leap-year boundaries
+  ---
+  duration_ms: 0.288589
+  type: 'test'
+  ...
+# Subtest: new verified accounts receive one welcome email and one admin registration alert
+ok 50 - new verified accounts receive one welcome email and one admin registration alert
+  ---
+  duration_ms: 1.513136
+  type: 'test'
+  ...
+# Subtest: existing explicit sign-ins queue a user-only security email, not an admin registration alert
+ok 51 - existing explicit sign-ins queue a user-only security email, not an admin registration alert
+  ---
+  duration_ms: 0.899211
+  type: 'test'
+  ...
+# Subtest: existing profiles can be baselined before the registration notification scheduler starts
+ok 52 - existing profiles can be baselined before the registration notification scheduler starts
+  ---
+  duration_ms: 0.122723
+  type: 'test'
+  ...
+# Subtest: new user notification waits for verified profile creation after sign-in
+ok 53 - new user notification waits for verified profile creation after sign-in
+  ---
+  duration_ms: 0.106589
+  type: 'test'
+  ...
+# Subtest: Very Important task email reminders include six pre-due milestones
+ok 54 - Very Important task email reminders include six pre-due milestones
+  ---
+  duration_ms: 0.435693
+  type: 'test'
+  ...
+# Subtest: email sending uses MailApp with a daily quota guard and per-run cap
+ok 55 - email sending uses MailApp with a daily quota guard and per-run cap
+  ---
+  duration_ms: 1.205732
+  type: 'test'
+  ...
+# Subtest: email reminders respect the account preference and avoid duplicate sends per due-time version
+ok 56 - email reminders respect the account preference and avoid duplicate sends per due-time version
+  ---
+  duration_ms: 5.452337
+  type: 'test'
+  ...
+# Subtest: scheduler cadence and email limitations are accurately documented
+ok 57 - scheduler cadence and email limitations are accurately documented
+  ---
+  duration_ms: 0.174979
+  type: 'test'
+  ...
+# Subtest: new accounts start with task email reminders disabled
+ok 58 - new accounts start with task email reminders disabled
+  ---
+  duration_ms: 0.879978
+  type: 'test'
+  ...
+# Subtest: legacy default-ON values are not treated as explicit consent
+ok 59 - legacy default-ON values are not treated as explicit consent
+  ---
+  duration_ms: 1.025262
+  type: 'test'
+  ...
+# Subtest: enabling reminders records consent and disabling removes its timestamp
+ok 60 - enabling reminders records consent and disabling removes its timestamp
+  ---
+  duration_ms: 0.180762
+  type: 'test'
+  ...
+# Subtest: reminder control remains off and disabled until preference loading completes
+ok 61 - reminder control remains off and disabled until preference loading completes
+  ---
+  duration_ms: 0.376268
+  type: 'test'
+  ...
+# Subtest: Firestore validates the explicit reminder consent timestamp
+ok 62 - Firestore validates the explicit reminder consent timestamp
+  ---
+  duration_ms: 0.213931
+  type: 'test'
+  ...
+# Subtest: a task completed after the initial scan fails the final pre-send eligibility check
+ok 63 - a task completed after the initial scan fails the final pre-send eligibility check
+  ---
+  duration_ms: 7.199936
+  type: 'test'
+  ...
+# Subtest: a failed final eligibility check prevents MailApp send and releases its sending claim
+ok 64 - a failed final eligibility check prevents MailApp send and releases its sending claim
+  ---
+  duration_ms: 2.818605
+  type: 'test'
+  ...
+# Subtest: normal emulator startup exports local data on clean shutdown
+ok 65 - normal emulator startup exports local data on clean shutdown
+  ---
+  duration_ms: 1.362206
+  type: 'test'
+  ...
+# Subtest: saved emulator data is imported only after a valid export manifest exists
+ok 66 - saved emulator data is imported only after a valid export manifest exists
+  ---
+  duration_ms: 0.608367
+  type: 'test'
+  ...
+# Subtest: local emulator export data is excluded from source control and docs explain Ctrl+C persistence
+ok 67 - local emulator export data is excluded from source control and docs explain Ctrl+C persistence
+  ---
+  duration_ms: 0.204533
+  type: 'test'
+  ...
+# Subtest: all capitalized JSX component and icon names are imported or locally declared
+ok 68 - all capitalized JSX component and icon names are imported or locally declared
+  ---
+  duration_ms: 62.744986
+  type: 'test'
+  ...
+# Subtest: PWA app-shell cache is versioned with the current release
+ok 69 - PWA app-shell cache is versioned with the current release
+  ---
+  duration_ms: 2.724255
+  type: 'test'
+  ...
+# Subtest: service worker removes only older Tiny Tasks app-shell caches during activation
+ok 70 - service worker removes only older Tiny Tasks app-shell caches during activation
+  ---
+  duration_ms: 1.008498
+  type: 'test'
+  ...
+# Subtest: task service validates input objects and Firestore document IDs
+ok 71 - task service validates input objects and Firestore document IDs
+  ---
+  duration_ms: 2.442482
+  type: 'test'
+  ...
+# Subtest: dashboard query paths remain bounded
+ok 72 - dashboard query paths remain bounded
+  ---
+  duration_ms: 0.195991
+  type: 'test'
+  ...
+# Subtest: workspace maps internal Firestore errors to safe user-facing messages
+ok 73 - workspace maps internal Firestore errors to safe user-facing messages
+  ---
+  duration_ms: 0.277165
+  type: 'test'
+  ...
+# Subtest: both approved Hosting sites are configured and the preferred target is mapped
+ok 74 - both approved Hosting sites are configured and the preferred target is mapped
+  ---
+  duration_ms: 0.178139
+  type: 'test'
+  ...
+# Subtest: release metadata and email links point to the preferred site
+ok 75 - release metadata and email links point to the preferred site
+  ---
+  duration_ms: 0.181029
+  type: 'test'
+  ...
+# Subtest: task email reminders require a timestamped explicit opt-in
+ok 76 - task email reminders require a timestamped explicit opt-in
+  ---
+  duration_ms: 0.112241
+  type: 'test'
+  ...
+# Subtest: profile save attempts a Firestore rollback if the Firebase Auth name update fails
+ok 77 - profile save attempts a Firestore rollback if the Firebase Auth name update fails
+  ---
+  duration_ms: 11.85028
+  type: 'test'
+  ...
+# Subtest: sign-out keeps the local user state until Firebase confirms sign-out
+ok 78 - sign-out keeps the local user state until Firebase confirms sign-out
+  ---
+  duration_ms: 2.372183
+  type: 'test'
+  ...
+# Subtest: default deployment command targets only preferred Hosting and cannot deploy Firestore rules
+ok 79 - default deployment command targets only preferred Hosting and cannot deploy Firestore rules
+  ---
+  duration_ms: 0.833632
+  type: 'test'
+  ...
+# Subtest: Firebase auth restoration ignores stale asynchronous callbacks after newer auth events
+ok 80 - Firebase auth restoration ignores stale asynchronous callbacks after newer auth events
+  ---
+  duration_ms: 3.817342
+  type: 'test'
+  ...
+# Subtest: Very Important tasks receive six local reminder milestones when all are still in the future
+ok 81 - Very Important tasks receive six local reminder milestones when all are still in the future
+  ---
+  duration_ms: 4.40982
+  type: 'test'
+  ...
+# Subtest: completed and non-Very-Important tasks do not schedule reminders
+ok 82 - completed and non-Very-Important tasks do not schedule reminders
+  ---
+  duration_ms: 0.193025
+  type: 'test'
+  ...
+# Subtest: only remaining future milestones are scheduled for a task created shortly before it is due
+ok 83 - only remaining future milestones are scheduled for a task created shortly before it is due
+  ---
+  duration_ms: 4.352221
+  type: 'test'
+  ...
+# Subtest: notification IDs remain stable for the same task and milestone
+ok 84 - notification IDs remain stable for the same task and milestone
+  ---
+  duration_ms: 0.396278
+  type: 'test'
+  ...
+# Subtest: invalid due dates or times do not create device notifications
+ok 85 - invalid due dates or times do not create device notifications
+  ---
+  duration_ms: 0.218759
+  type: 'test'
+  ...
+# Subtest: task form uses a branded custom listbox instead of native dropdown controls
+ok 86 - task form uses a branded custom listbox instead of native dropdown controls
+  ---
+  duration_ms: 4.605944
+  type: 'test'
+  ...
+# Subtest: custom dropdown supports selection, outside click, escape and keyboard navigation
+ok 87 - custom dropdown supports selection, outside click, escape and keyboard navigation
+  ---
+  duration_ms: 0.643244
+  type: 'test'
+  ...
+# Subtest: workspace sidebar remains visible while the main page scrolls
+ok 88 - workspace sidebar remains visible while the main page scrolls
+  ---
+  duration_ms: 1.957453
+  type: 'test'
+  ...
+# Subtest: workspace sidebar keeps the daily quote without repetitive focus copy
+ok 89 - workspace sidebar keeps the daily quote without repetitive focus copy
+  ---
+  duration_ms: 0.460806
+  type: 'test'
+  ...
+# Subtest: signed-in workspace header does not show public-page back or close controls
+ok 90 - signed-in workspace header does not show public-page back or close controls
+  ---
+  duration_ms: 0.336179
+  type: 'test'
+  ...
+# Subtest: desktop sidebar has no internal scroll area so its brand stays pinned
+ok 91 - desktop sidebar has no internal scroll area so its brand stays pinned
+  ---
+  duration_ms: 31.863664
+  type: 'test'
+  ...
+# Subtest: task view selection scrolls directly to the task list
+ok 92 - task view selection scrolls directly to the task list
+  ---
+  duration_ms: 0.286273
+  type: 'test'
+  ...
+# Subtest: completed history exposes a retry action after a failed read
+ok 93 - completed history exposes a retry action after a failed read
+  ---
+  duration_ms: 0.17128
+  type: 'test'
+  ...
+# Subtest: compact workspace header keeps primary actions usable on narrow screens
+ok 94 - compact workspace header keeps primary actions usable on narrow screens
+  ---
+  duration_ms: 0.415756
+  type: 'test'
+  ...
+# Subtest: daily quote remains visible on mobile layouts
+ok 95 - daily quote remains visible on mobile layouts
+  ---
+  duration_ms: 2.445725
+  type: 'test'
+  ...
+# Subtest: workspace sidebar shows one personalized daily quote and no second quote card
+ok 96 - workspace sidebar shows one personalized daily quote and no second quote card
+  ---
+  duration_ms: 12.636407
+  type: 'test'
+  ...
+# Subtest: Tiny Tasks brand stays pinned while only the main workspace scrolls
+ok 97 - Tiny Tasks brand stays pinned while only the main workspace scrolls
+  ---
+  duration_ms: 2.140478
+  type: 'test'
+  ...
+# Subtest: public homepage keeps existing navigation and adds About and Help & Contact sections
+ok 98 - public homepage keeps existing navigation and adds About and Help & Contact sections
+  ---
+  duration_ms: 12.048977
+  type: 'test'
+  ...
+# Subtest: About copy describes existing Tiny Tasks features without promising unfinished native-app features
+ok 99 - About copy describes existing Tiny Tasks features without promising unfinished native-app features
+  ---
+  duration_ms: 4.565633
+  type: 'test'
+  ...
+# Subtest: Help & Contact displays the approved public contact details and safe support topics
+ok 100 - Help & Contact displays the approved public contact details and safe support topics
+  ---
+  duration_ms: 1.727901
+  type: 'test'
+  ...
+# Subtest: support form makes the name optional and does not claim a mailto draft has been sent or stored
+ok 101 - support form makes the name optional and does not claim a mailto draft has been sent or stored
+  ---
+  duration_ms: 4.780973
+  type: 'test'
+  ...
+# Subtest: signed-in workspace exposes an icon-only Help & Contact action with an accessible name
+ok 102 - signed-in workspace exposes an icon-only Help & Contact action with an accessible name
+  ---
+  duration_ms: 6.454774
+  type: 'test'
+  ...
+# Subtest: public navigation stays visible while scrolling and does not use a navigation dropdown
+ok 103 - public navigation stays visible while scrolling and does not use a navigation dropdown
+  ---
+  duration_ms: 2.129591
+  type: 'test'
+  ...
+# Subtest: daily quote card omits collection-count clutter while retaining attribution in the public footer
+ok 104 - daily quote card omits collection-count clutter while retaining attribution in the public footer
+  ---
+  duration_ms: 7.620238
+  type: 'test'
+  ...
+# Subtest: task completion has a clear, accessible action with a saving state
+ok 105 - task completion has a clear, accessible action with a saving state
+  ---
+  duration_ms: 2.827046
+  type: 'test'
+  ...
+# Subtest: completion updates immediately and rolls back when Firestore rejects the change
+ok 106 - completion updates immediately and rolls back when Firestore rejects the change
+  ---
+  duration_ms: 0.234927
+  type: 'test'
+  ...
+# Subtest: the Finished view is a real pressed-state filter and scrolls the task list into view
+ok 107 - the Finished view is a real pressed-state filter and scrolls the task list into view
+  ---
+  duration_ms: 0.230826
+  type: 'test'
+  ...
+# Subtest: dashboard preserves recent intentions, maintenance, notifications, and completed history
+ok 108 - dashboard preserves recent intentions, maintenance, notifications, and completed history
+  ---
+  duration_ms: 0.240191
+  type: 'test'
+  ...
+# Subtest: filters active, completed, and all task states
+ok 109 - filters active, completed, and all task states
+  ---
+  duration_ms: 3.520474
+  type: 'test'
+  ...
+# Subtest: search is trimmed and case-insensitive across title and description
+ok 110 - search is trimmed and case-insensitive across title and description
+  ---
+  duration_ms: 1.537293
+  type: 'test'
+  ...
+# Subtest: returns an empty array for malformed page data or an unmatched query
+ok 111 - returns an empty array for malformed page data or an unmatched query
+  ---
+  duration_ms: 0.19754
+  type: 'test'
+  ...
+# Subtest: filters a large page without losing the matching item
+ok 112 - filters a large page without losing the matching item
+  ---
+  duration_ms: 34.705006
+  type: 'test'
+  ...
+# Subtest: filters overdue tasks using the supplied local clock and excludes completed tasks
+ok 113 - filters overdue tasks using the supplied local clock and excludes completed tasks
+  ---
+  duration_ms: 2.078028
+  type: 'test'
+  ...
+# Subtest: accepts the four supported task priorities
+ok 114 - accepts the four supported task priorities
+  ---
+  duration_ms: 0.903333
+  type: 'test'
+  ...
+# Subtest: rejects unknown or malformed priorities
+ok 115 - rejects unknown or malformed priorities
+  ---
+  duration_ms: 0.182394
+  type: 'test'
+  ...
+# Subtest: has a user-facing label for every supported priority
+ok 116 - has a user-facing label for every supported priority
+  ---
+  duration_ms: 0.175372
+  type: 'test'
+  ...
+# Subtest: accepts optional and valid 24-hour task times
+ok 117 - accepts optional and valid 24-hour task times
+  ---
+  duration_ms: 3.007598
+  type: 'test'
+  ...
+# Subtest: rejects malformed or impossible task times
+ok 118 - rejects malformed or impossible task times
+  ---
+  duration_ms: 0.234453
+  type: 'test'
+  ...
+# Subtest: formats an exact task time for display
+ok 119 - formats an exact task time for display
+  ---
+  duration_ms: 26.704747
+  type: 'test'
+  ...
+# Subtest: formats local time as a stable 24-hour value for Firestore comparisons
+ok 120 - formats local time as a stable 24-hour value for Firestore comparisons
+  ---
+  duration_ms: 0.411626
+  type: 'test'
+  ...
+# Subtest: date-only tasks become overdue after their due date ends
+ok 121 - date-only tasks become overdue after their due date ends
+  ---
+  duration_ms: 0.652756
+  type: 'test'
+  ...
+# Subtest: tasks with a due time become overdue only after that local time has passed
+ok 122 - tasks with a due time become overdue only after that local time has passed
+  ---
+  duration_ms: 0.287607
+  type: 'test'
+  ...
+# Subtest: completed tasks and invalid due values are never classified as overdue
+ok 123 - completed tasks and invalid due values are never classified as overdue
+  ---
+  duration_ms: 0.440429
+  type: 'test'
+  ...
+1..123
+# tests 123
+# suites 0
+# pass 123
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3294.617632
